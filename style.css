@@ -14,8 +14,9 @@ a:focus-visible,button:focus-visible{outline:3px solid currentColor;outline-offs
 
 /* The logo's centre is at 47.8% of the picture's width and half its height.
    --size is the picture's width, 3.07 times its height. The picture is placed so
-   that the logo is centred in the free space above the portrait at any width. */
-.cover{--size:max(105vw,min(190vw,1577px));--height:max(700px,9vw + 180px);--logo-y:calc((var(--height) - 140px)/2);
+   that the logo is centred in the free space above the portrait, or higher if
+   the picture would otherwise leave an empty strip above it. */
+.cover{--size:max(105vw,min(190vw,1577px));--height:max(700px,9vw + 180px);--logo-y:min((var(--height) - 140px)/2,var(--size)/6.14);
   height:var(--height);padding:12px;text-align:right;
   background:#000 url(photos/unreal_engine_cover.jpg.webp) calc(50vw - .478*var(--size)) calc(var(--logo-y) - var(--size)/6.14)/var(--size) auto no-repeat}
 .switch{display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:0 14px;border:0;border-radius:22px;background:rgba(20,28,40,.62);color:#fff;font:600 14px var(--sans);cursor:pointer}
@@ -34,8 +35,10 @@ h1{font-size:clamp(38px,8vw,50px);line-height:1.05;font-weight:700;letter-spacin
 #save-status:empty{display:none}
 
 section{padding-bottom:56px}
-h2{margin-bottom:28px;padding-top:14px;border-top:1px solid var(--line);font:700 13px/1.5 var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--soft)}
+h2{margin-bottom:28px;padding-top:18px;border-top:3px solid var(--ink);font:700 36px/1.2 var(--sans);letter-spacing:-.03em;color:var(--ink)}
 h3{font-size:24px;line-height:1.25;font-weight:700;letter-spacing:-.02em}
+/* The emoji before a section name is decoration: screen readers skip it */
+h2[data-icon]::before{content:attr(data-icon) "\00a0\00a0";content:attr(data-icon) "\00a0\00a0" / "";letter-spacing:0}
 .about p{font-size:22px;line-height:1.4}
 .about p+p{margin-top:16px}
 
@@ -61,6 +64,7 @@ footer{padding-block:24px 36px;border-top:1px solid var(--line);max-width:1120px
 @media(max-width:600px){
   body{font-size:18px}
   .about p{font-size:20px}
+  h2{font-size:30px}
   h3{font-size:21px}
   .cover{--height:calc(44vw + 60px);--logo-y:calc(var(--size)/6.14)}
   .intro img{width:200px;height:200px;margin-top:-60px}

@@ -2,6 +2,11 @@
 // so the files always match the page.
 {
   const FILE = 'Alexey_Skrobotov_CV';
+  // Contacts that go into the files but are not shown on the page. They are only
+  // scrambled against simple address-collecting bots: anyone can still decode them.
+  const plain = s => atob([...s].reverse().join(''));
+  const EMAIL = plain('t92YuwWah12ZAlWZztWZsFmL29GdvJ2byt2c');
+  const PHONE = plain('==AN2YDM3ETO5UTN5kzK');
   const status = document.getElementById('save-status');
   const text = el => el ? el.textContent.replace(/\s+/g, ' ').trim() : '';
   const all = (sel, root = document) => [...root.querySelectorAll(sel)];
@@ -12,7 +17,7 @@
     return {
       name: text(document.querySelector('h1')),
       title: text(document.querySelector('.lead')),
-      link,
+      link, email: EMAIL, phone: PHONE,
       about: all('.about p').map(text),
       skills: all('#skills dl > div').map(d => [text(d.querySelector('dt')), text(d.querySelector('dd'))]),
       jobs: all('.job').map(job => ({
@@ -27,7 +32,7 @@
   }
 
   function toMarkdown(cv) {
-    const out = [`# ${cv.name}`, cv.title, `[LinkedIn](${cv.link})`, '## Summary', ...cv.about,
+    const out = [`# ${cv.name}`, cv.title, `[${cv.email}](mailto:${cv.email}) · ${cv.phone} · [LinkedIn](${cv.link})`, '## Summary', ...cv.about,
       '## Skills', cv.skills.map(([k, v]) => `- **${k}:** ${v}`).join('\n'), '## Experience'];
     for (const j of cv.jobs) out.push(`### ${j.company}`, `${j.role}  \n${j.when}`, j.items.map(i => `- ${i}`).join('\n'));
     out.push('## Speaking', `**[${cv.talk.title}](${cv.talk.url})**  \n${cv.talk.where}`,
@@ -47,7 +52,10 @@
       content: [
         { text: cv.name, fontSize: 24, bold: true },
         { text: cv.title, fontSize: 12 },
-        { text: cv.link.replace(/^https:\/\/(www\.)?/, ''), link: cv.link, decoration: 'underline' },
+        { text: [
+          { text: cv.email, link: `mailto:${cv.email}`, decoration: 'underline' }, `  ·  ${cv.phone}  ·  `,
+          { text: cv.link.replace(/^https:\/\/(www\.)?/, ''), link: cv.link, decoration: 'underline' },
+        ] },
         h('Summary'), ...cv.about.map(t => ({ text: t, margin: [0, 0, 0, 3] })),
         h('Skills'), ...cv.skills.map(([k, v]) => ({ text: [{ text: `${k}: `, bold: true }, v], margin: [0, 0, 0, 2] })),
         h('Experience'),
@@ -98,10 +106,9 @@
   for (const b of all('[data-save]')) b.addEventListener('click', async () => {
     const kind = b.dataset.save;
     b.disabled = true;
-    status.textContent = 'Preparing the file…';
+    status.textContent = '';
     try {
       save(await make(kind), `${FILE}.${kind}`);
-      status.textContent = `${FILE}.${kind} is ready.`;
     } catch (e) {
       console.error(e);
       status.textContent = 'The file could not be created. Please reload the page and try again.';
