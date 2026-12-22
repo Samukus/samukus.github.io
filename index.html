@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Alexey Skrobotov</title>
+<meta name="description" content="Alexey Skrobotov, senior C/C++ software engineer: Unreal Engine, mobile and console games, embedded Linux.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libertinus+Serif:ital,wght@0,400;0,700;1,400&family=Open+Sans:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="style.css">
+<script>
+  // Follow the system or browser theme, unless the visitor has used the switch.
+  // This runs before the page is drawn, so the wrong theme never flashes.
+  {
+    let mode;
+    try { mode = localStorage.getItem('mode'); } catch {}
+    document.documentElement.dataset.mode = mode || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+  }
+</script>
+</head>
+<body>
+<div class="cover">
+  <button class="switch" id="mode" type="button" role="switch" aria-checked="false">Dark mode</button>
+</div>
+
+<header class="intro">
+  <img src="photos/profile-640.jpg" width="280" height="280" alt="Alexey Skrobotov">
+  <h1>Alexey Skrobotov</h1>
+  <p class="lead">Senior Software Engineer, Unreal Engine, C/C++</p>
+  <p id="contact">Tbilisi, Georgia <span class="dot">·</span> <a href="https://www.linkedin.com/in/alexey-skrobotov">linkedin.com/in/alexey-skrobotov</a></p>
+  <p class="save">Download CV: <button type="button" data-save="pdf">PDF</button> <span>·</span> <button type="button" data-save="md">Markdown</button></p>
+  <p id="save-status" role="status"></p>
+</header>
+
+<main>
+  <section id="profile">
+    <h2>Career profile</h2>
+    <div class="about">
+    <p>I am a C++ engineer working in game development. I have worked in games since 2020, on Unreal Engine networking, console releases, production tools and a mobile match-3 game.</p>
+    <p>Before that I wrote embedded C/C++ for Linux and FreeRTOS, including kernel modules for Wi-Fi devices. I am based in Tbilisi, Georgia.</p>
+    </div>
+  </section>
+
+  <section id="skills">
+    <h2>Skills</h2>
+    <dl>
+    <div><dt>Languages</dt><dd>C++, C, Python</dd></div>
+    <div><dt>Unreal Engine</dt><dd>Networking, OnlineSubsystem, editor tools, gameplay features, engine upgrades</dd></div>
+    <div><dt>Platforms</dt><dd>PS4, PS5, Xbox One, Xbox Series X|S, Steam, mobile</dd></div>
+    <div><dt>Backend and builds</dt><dd>gRPC, client–server architecture, Kubernetes integration, TeamCity, Jenkins</dd></div>
+    <div><dt>Live games</dt><dd>A/B testing, dynamic difficulty, balance pipelines, analytics events</dd></div>
+    <div><dt>Embedded</dt><dd>Linux kernel modules, userspace services, FreeRTOS, Wi-Fi equipment</dd></div>
+    <div><dt>AI tools</dt><dd>Claude Code</dd></div>
+    </dl>
+  </section>
+
+  <section id="experience">
+    <h2>Experience</h2>
+    <article class="job">
+      <header>
+        <h3>Senior Software Engineer (Custom Engine, C/C++)</h3>
+        <p class="time">Feb 2026 – Dec 2026</p>
+        <p class="total">11 months</p>
+        <p class="company"><span class="firm">VOKI Games</span> · <span class="place">Remote, Georgia</span> · <span class="game">Manor Matters</span></p>
+      </header>
+      <ul>
+        <li>Developed a dynamic difficulty system for a mobile match-3 game in C++, rolled out behind an A/B test.</li>
+        <li>Wrote Python tools that import settings and balance from Google Sheets into the game's XML configs, which sped up balancing for game designers.</li>
+        <li>Prepared balance configs and A/B/C test conditions for releases and patches.</li>
+        <li>Built debug tools for QA and game design, and extended analytics events and logging.</li>
+        <li>Extended the Python dashboard for the internal autoplay bot, and fixed bugs in the iOS build.</li>
+      </ul>
+    </article>
+    <article class="job">
+      <header>
+        <h3>Senior Software Engineer (Unreal Engine, Tools, C/C++)</h3>
+        <p class="time">Jun 2025 – Feb 2026</p>
+        <p class="total">9 months</p>
+        <p class="company"><span class="firm">GS Studio</span> · <span class="place">Remote, Georgia</span> · <span class="game">Atone</span></p>
+      </header>
+      <ul>
+        <li>Refactored the client–server connection architecture for stability, scalability and maintainability.</li>
+        <li>Implemented and maintained Play In Editor client mode for an MMO project, so multiplayer could be tested inside Unreal Editor.</li>
+        <li>Integrated the Unreal client with player services running in Kubernetes.</li>
+        <li>Built internal tools for developers, game designers and artists, and extended the TeamCity integration of the Unreal submit tool.</li>
+        <li>Led and supported migrations to newer Unreal Engine versions, and investigated performance problems and complex bugs.</li>
+      </ul>
+    </article>
+    <article class="job">
+      <header>
+        <h3>Software Engineer (Unreal Engine, Consoles, C/C++)</h3>
+        <p class="time">Oct 2022 – Jul 2024</p>
+        <p class="total">1 year, 10 months</p>
+        <p class="company"><span class="firm">Strikerz Inc.</span> · <span class="place">Remote, Georgia</span> · <span class="game">UFL</span></p>
+      </header>
+      <ul>
+        <li>Supported console publishing on PS4, PS5, Xbox One and Xbox Series X|S.</li>
+        <li>Integrated platform SDKs and ported third-party libraries to the target platforms.</li>
+        <li>Implemented gameplay features and carried out technical R&amp;D.</li>
+      </ul>
+    </article>
+    <article class="job">
+      <header>
+        <h3>Software Engineer (Unreal Engine, Consoles, C/C++)</h3>
+        <p class="time">Apr 2020 – Oct 2022</p>
+        <p class="total">2 years, 7 months</p>
+        <p class="company"><span class="firm">Vizor Games</span> · <span class="place">Belarus</span> · <span class="game">Blood of Heroes</span></p>
+      </header>
+      <ul>
+        <li>Developed a custom OnlineSubsystem for backend services such as login and friends.</li>
+        <li>Integrated gRPC with Unreal Engine, including PS4 cross-compilation and a choice of endpoints.</li>
+        <li>Developed a cross-platform achievements plugin for Unreal Engine.</li>
+        <li>Supported PS4 builds on Jenkins and took part in publishing another team's project on PlayStation, Xbox and Steam.</li>
+        <li>Refactored and improved the in-game interaction system.</li>
+      </ul>
+    </article>
+    <article class="job">
+      <header>
+        <h3>Embedded Software Engineer (C/C++)</h3>
+        <p class="time">Mar 2019 – Mar 2020</p>
+        <p class="total">1 year, 1 month</p>
+        <p class="company"><span class="firm">Softeq</span> · <span class="place">Belarus</span></p>
+      </header>
+      <ul>
+        <li>Contributed to embedded projects on Linux and FreeRTOS.</li>
+      </ul>
+    </article>
+    <article class="job">
+      <header>
+        <h3>Software Engineer (Embedded C/C++), intern until Feb 2017</h3>
+        <p class="time">Mar 2016 – Mar 2019</p>
+        <p class="total">3 years, 1 month</p>
+        <p class="company"><span class="firm">Eltex Enterprise</span> · <span class="place">Russia</span></p>
+      </header>
+      <ul>
+        <li>Designed and implemented features for long-range Wi-Fi client and base stations and for access points.</li>
+        <li>Developed Linux kernel modules and userspace services.</li>
+      </ul>
+    </article>
+  </section>
+
+  <section id="work">
+    <h2>Projects</h2>
+    <article class="case">
+      <h3>Dynamic difficulty for a mobile match-3 game</h3>
+      <p class="company">Manor Matters. VOKI Games, 2026</p>
+      <p class="company">C++, Python, Google Sheets, XML configs, A/B testing</p>
+    <h4>Problem</h4>
+    <p>Players differ in skill, so a fixed difficulty curve can bore one player and block another. A system that adjusts difficulty also changes the core of the game, so it needs a controlled rollout.</p>
+    <h4>Solution</h4>
+    <p>I developed the dynamic difficulty adjustment system in C++ and rolled it out behind an A/B test. I also worked on the tooling and data around the game:</p>
+    <ul>
+      <li>Python tools that import settings and balance from Google Sheets into the game's XML configs, plus balance configs and A/B/C test conditions for releases and patches.</li>
+      <li>Extended analytics events, with win and lose streaks and system-specific logging.</li>
+      <li>Debug and cheat tools for QA and game design, and an extended dashboard for the internal autoplay bot.</li>
+    </ul>
+    <h4>Result</h4>
+    <p>The system stayed in the game after the A/B test. The import tools sped up game designers' balancing work.</p>
+    </article>
+    <article class="case">
+      <h3>Multiplayer testing in the editor for an MMO</h3>
+      <p class="company">Atone (unreleased). GS Studio, 2025 to 2026</p>
+      <p class="company">C++, Unreal Engine networking, Kubernetes</p>
+    <h4>Problem</h4>
+    <p>Entering the game world required a separate layer running on the backend. The connection flow also made developers go through login, character selection and world entry for every test. Nobody could open an arbitrary level in Unreal Editor, press Play and land on a server.</p>
+    <h4>Solution</h4>
+    <p>I built a system that automates the whole path from pressing Play to entering the world:</p>
+    <ol>
+      <li>It logs in and selects a character automatically.</li>
+      <li>It starts the required layer on the backend.</li>
+      <li>It makes the editor wait until that layer is up.</li>
+      <li>It then lets the player into the world.</li>
+    </ol>
+    <p>On the same project I refactored the client–server connection for stability, scalability and maintainability, and integrated the client with player services running in Kubernetes.</p>
+    <h4>Result</h4>
+    <p>Developers could open any level in the editor, choose Dedicated Server mode, press Play and start testing network mechanics on that level.</p>
+    </article>
+    <article class="case">
+      <h3>Cross-platform achievements plugin for Unreal Engine</h3>
+      <p class="company">Blood of Heroes (cancelled). Vizor Games, 2020 to 2022</p>
+      <p class="company">C++, Unreal Engine 4, Steam, PlayStation, Xbox</p>
+    <h4>Problem</h4>
+    <p>I was part of the platforms team, which handled platform-specific work for Steam, PS4 and Xbox. Each platform has its own achievement system, so supporting several of them means solving the same task more than once.</p>
+    <h4>Solution</h4>
+    <p>I built an easy-to-use, cross-platform achievements plugin for Unreal Engine. I was its only developer.</p>
+    <p>On the same team I also worked on a custom OnlineSubsystem for backend services such as login and friends, and cross-compiled and adapted the gRPC library for PS4.</p>
+    <h4>Result</h4>
+    <p>The team got one plugin for achievements across platforms. Blood of Heroes was cancelled in 2022, so the game was never released.</p>
+    </article>
+  </section>
+
+  <section id="speaking">
+    <h2>Speaking</h2>
+    <article>
+      <h3><a href="https://youtu.be/7RpqB49wfbI">Juggling Platforms in Unreal Engine 4</a></h3>
+      <p class="where">Game Dev Weekend, Novosibirsk, 2021. The talk is in Russian.</p>
+    </article>
+  </section>
+
+  <section id="education">
+    <h2>Education</h2>
+    <article>
+      <h3>Bachelor's degree, Electrical and Electronics Engineering</h3>
+      <p class="meta"><span class="school">Novosibirsk State Technical University</span> · <span class="years">2011 – 2015</span></p>
+    </article>
+  </section>
+</main>
+
+<footer>Design based on the <a href="https://github.com/dirkfabisch/mediator">mediator</a> theme by Dirk Fabisch</footer>
+<script src="theme.js"></script>
+<script src="download.js"></script>
+</body>
+</html>
