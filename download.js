@@ -11,6 +11,8 @@
   const text = el => el ? el.textContent.replace(/\s+/g, ' ').trim() : '';
   const all = (sel, root = document) => [...root.querySelectorAll(sel)];
 
+  const shortLink = cv => cv.link.replace(/^https:\/\/(www\.)?/, '');
+
   function readPage() {
     const talk = document.getElementById('speaking'), edu = document.getElementById('education');
     const link = document.querySelector('#contact a').href;
@@ -32,7 +34,8 @@
   }
 
   function toMarkdown(cv) {
-    const out = [`# ${cv.name}`, cv.title, `[${cv.email}](mailto:${cv.email}) · ${cv.phone} · [LinkedIn](${cv.link})`, '## Summary', ...cv.about,
+    const out = [`# ${cv.name}`, cv.title,
+      `- LinkedIn: [${shortLink(cv)}](${cv.link})\n- Email: [${cv.email}](mailto:${cv.email})\n- Phone: ${cv.phone}`, '## Summary', ...cv.about,
       '## Skills', cv.skills.map(([k, v]) => `- **${k}:** ${v}`).join('\n'), '## Experience'];
     for (const j of cv.jobs) out.push(`### ${j.company}`, `${j.role}  \n${j.when}`, j.items.map(i => `- ${i}`).join('\n'));
     out.push('## Speaking', `**[${cv.talk.title}](${cv.talk.url})**  \n${cv.talk.where}`,
@@ -52,10 +55,9 @@
       content: [
         { text: cv.name, fontSize: 24, bold: true },
         { text: cv.title, fontSize: 12 },
-        { text: [
-          { text: cv.email, link: `mailto:${cv.email}`, decoration: 'underline' }, `  ·  ${cv.phone}  ·  `,
-          { text: cv.link.replace(/^https:\/\/(www\.)?/, ''), link: cv.link, decoration: 'underline' },
-        ] },
+        { text: shortLink(cv), link: cv.link, decoration: 'underline', margin: [0, 4, 0, 0] },
+        { text: cv.email, link: `mailto:${cv.email}`, decoration: 'underline' },
+        cv.phone,
         h('Summary'), ...cv.about.map(t => ({ text: t, margin: [0, 0, 0, 3] })),
         h('Skills'), ...cv.skills.map(([k, v]) => ({ text: [{ text: `${k}: `, bold: true }, v], margin: [0, 0, 0, 2] })),
         h('Experience'),
