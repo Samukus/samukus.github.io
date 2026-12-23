@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Portfolio – Alexey Skrobotov</title>
+<meta name="description" content="Portfolio of Alexey Skrobotov, senior C/C++ software engineer: console platform support, multiplayer testing in Unreal Editor, a cross-platform achievements plugin and dynamic difficulty for a mobile game.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libertinus+Serif:ital,wght@0,400;0,700;1,400&family=Open+Sans:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="style.css">
+<script>
+  // Follow the system or browser theme, unless the visitor has used the switch.
+  // This runs before the page is drawn, so the wrong theme never flashes.
+  {
+    let mode;
+    try { mode = localStorage.getItem('mode'); } catch {}
+    document.documentElement.dataset.mode = mode || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+  }
+</script>
+</head>
+<body>
+<div class="cover slim">
+  <button class="switch" id="mode" type="button" role="switch" aria-checked="false">Dark mode</button>
+</div>
+
+<header class="intro">
+  <h1>Portfolio</h1>
+  <p class="lead">Selected projects by Alexey Skrobotov, Senior Software Engineer</p>
+  <p class="more"><a class="button" href="index.html">Back to the main page</a></p>
+</header>
+
+<main>
+  <nav aria-label="Projects on this page">
+    <ul class="contents">
+      <li><a href="#console-platforms">Console platform support for a football game</a></li>
+      <li><a href="#play-in-editor">Multiplayer testing in the editor for an MMO</a></li>
+      <li><a href="#achievements-plugin">Cross-platform achievements plugin for Unreal Engine</a></li>
+      <li><a href="#dynamic-difficulty">Dynamic difficulty for a mobile match-3 game</a></li>
+    </ul>
+  </nav>
+
+  <section id="console-platforms">
+    <h2 data-icon="⚽">Console platform support for a football game</h2>
+    <dl class="facts">
+    <div><dt>Game</dt><dd>UFL</dd></div>
+    <div><dt>Company</dt><dd>Strikerz Inc., 2022 to 2024</dd></div>
+    <div><dt>Role</dt><dd>Software Engineer (Unreal Engine, Consoles, C/C++)</dd></div>
+    <div><dt>Tools</dt><dd>C++, Unreal Engine, PlayStation and Xbox SDKs</dd></div>
+    </dl>
+    <h3>Problem</h3>
+    <p>The game targeted several consoles: PS4, PS5, Xbox One and Xbox Series X|S. Each platform has its own SDK and its own publishing process, and third-party libraries have to work on all of them.</p>
+    <h3>Solution</h3>
+    <p>I worked on the platform side of the game and on gameplay:</p>
+    <ul>
+      <li><strong>Publishing.</strong> I supported the console publishing process on PlayStation and Xbox.</li>
+      <li><strong>Platform SDKs.</strong> I integrated platform SDKs into the game.</li>
+      <li><strong>Libraries.</strong> I ported third-party libraries to the target platforms.</li>
+      <li><strong>Gameplay and research.</strong> I implemented gameplay features and carried out technical R&amp;D.</li>
+    </ul>
+    <h3>Result</h3>
+    <p>Our team passed full platform certification for the PlayStation and Xbox stores (TRC on PlayStation, XR on Xbox) and implemented cross-play.</p>
+    <p>UFL was released on PS5 and Xbox Series X|S in December 2024, after I had left the company in July 2024.</p>
+    <h3>Links</h3>
+    <ul class="links">
+      <li><a href="https://www.youtube.com/watch?v=-k2Vz0KEmnQ"><span class="shot video"><img src="photos/links/ufl-trailer.jpg" width="1280" height="720" loading="lazy" alt=""></span><strong>UFL launch trailer</strong> <span class="site">YouTube, official channel</span></a></li>
+      <li><a href="https://store.playstation.com/en-us/concept/10004289"><span class="shot"><img src="photos/links/ufl-playstation.jpg" width="600" height="338" loading="lazy" alt=""></span><strong>UFL for PlayStation</strong> <span class="site">PlayStation Store</span></a></li>
+      <li><a href="https://www.xbox.com/en-us/games/store/ufl/9nbbqk8pr7d6"><span class="shot"><img src="photos/links/ufl-xbox.jpg" width="600" height="338" loading="lazy" alt=""></span><strong>UFL for Xbox</strong> <span class="site">Xbox Store</span></a></li>
+    </ul>
+  </section>
+
+  <section id="play-in-editor">
+    <h2 data-icon="🌐">Multiplayer testing in the editor for an MMO</h2>
+    <dl class="facts">
+    <div><dt>Game</dt><dd>Atone (unreleased)</dd></div>
+    <div><dt>Company</dt><dd>GS Studio, 2025 to 2026</dd></div>
+    <div><dt>Role</dt><dd>Senior Software Engineer (Unreal Engine, Tools, C/C++)</dd></div>
+    <div><dt>Tools</dt><dd>C++, Unreal Engine networking, Kubernetes, TeamCity</dd></div>
+    </dl>
+    <h3>Problem</h3>
+    <p>Entering the game world required a separate layer running on the backend. The connection flow also made developers go through login, character selection and world entry for every test. Nobody could open an arbitrary level in Unreal Editor, press Play and land on a server.</p>
+    <h3>Solution</h3>
+    <p>I built a system that automates the whole path from pressing Play to entering the world:</p>
+    <ol class="steps">
+      <li>It logs in and selects a character automatically.</li>
+      <li>It starts the required layer on the backend.</li>
+      <li>It makes the editor wait until that layer is up.</li>
+      <li>It then lets the player into the world.</li>
+    </ol>
+    <p>Other work on the project:</p>
+    <ul>
+      <li><strong>Connection architecture.</strong> I refactored the client–server connection for stability, scalability and maintainability.</li>
+      <li><strong>Player services.</strong> I integrated the Unreal client with player services running in Kubernetes.</li>
+      <li><strong>Production tools.</strong> I built internal tools for developers, game designers and artists, and extended the TeamCity integration of the Unreal submit tool.</li>
+      <li><strong>Engine upgrades.</strong> I led and supported migrations to newer Unreal Engine versions.</li>
+    </ul>
+    <h3>Result</h3>
+    <p>Developers could open any level in the editor, choose Dedicated Server mode, press Play and start testing network mechanics on that level.</p>
+    <h3>Links</h3>
+    <ul class="links">
+      <li><a href="https://www.gs-studio.eu/work/atone"><span class="shot"><img src="photos/links/atone-case-study.jpg" width="2400" height="1029" loading="lazy" alt=""></span><strong>Atone case study</strong> <span class="site">GS Studio website</span></a></li>
+      <li><a href="https://www.gs-studio.eu/blog/atone-five-year-postmortem"><span class="shot"><img src="photos/links/atone-postmortem.jpg" width="1600" height="900" loading="lazy" alt=""></span><strong>Atone five-year postmortem</strong> <span class="site">GS Studio blog</span></a></li>
+    </ul>
+  </section>
+
+  <section id="achievements-plugin">
+    <h2 data-icon="🏆">Cross-platform achievements plugin for Unreal Engine</h2>
+    <dl class="facts">
+    <div><dt>Game</dt><dd>Blood of Heroes (cancelled)</dd></div>
+    <div><dt>Company</dt><dd>Vizor Games, 2020 to 2022</dd></div>
+    <div><dt>Role</dt><dd>Software Engineer (Unreal Engine, Consoles, C/C++)</dd></div>
+    <div><dt>Tools</dt><dd>C++, Unreal Engine 4, Steam, PlayStation, Xbox</dd></div>
+    </dl>
+    <h3>Problem</h3>
+    <p>I was part of the platforms team, which handled platform-specific work for Steam, PS4 and Xbox. Each platform has its own achievement system, so supporting several of them means solving the same task more than once.</p>
+    <h3>Solution</h3>
+    <p>I built an easy-to-use, cross-platform achievements plugin for Unreal Engine. I was its only developer.</p>
+    <p>On the same team I also worked on a custom OnlineSubsystem for backend services such as login and friends, and cross-compiled and adapted the gRPC library for PS4.</p>
+    <h3>Result</h3>
+    <p>The team got one plugin for achievements across platforms. Blood of Heroes was cancelled in 2022, so the game was never released.</p>
+    <h3>Links</h3>
+    <ul class="links">
+      <li><a href="https://www.youtube.com/watch?v=0pPPmLy7G8c"><span class="shot video"><img src="photos/links/blood-of-heroes-trailer.jpg" width="1280" height="720" loading="lazy" alt=""></span><strong>Blood of Heroes open beta trailer</strong> <span class="site">YouTube, official channel</span></a></li>
+      <li><a href="https://www.youtube.com/watch?v=5XIysZpvJSY"><span class="shot video"><img src="photos/links/blood-of-heroes-diary.jpg" width="1280" height="720" loading="lazy" alt=""></span><strong>Game idea and combat system</strong> <span class="site">YouTube, developer diary</span></a></li>
+      <li><a href="https://youtu.be/7RpqB49wfbI"><span class="shot video"><img src="photos/links/talk.jpg" width="1280" height="720" loading="lazy" alt=""></span><strong>My talk: Juggling Platforms in Unreal Engine 4</strong> <span class="site">YouTube, Game Dev Weekend 2021, in Russian</span></a></li>
+    </ul>
+  </section>
+
+  <section id="dynamic-difficulty">
+    <h2 data-icon="🧩">Dynamic difficulty for a mobile match-3 game</h2>
+    <dl class="facts">
+    <div><dt>Game</dt><dd>Manor Matters</dd></div>
+    <div><dt>Company</dt><dd>VOKI Games, 2026</dd></div>
+    <div><dt>Role</dt><dd>Senior Software Engineer (Custom Engine, C/C++)</dd></div>
+    <div><dt>Tools</dt><dd>C++, Python, Google Sheets, XML configs, A/B testing</dd></div>
+    </dl>
+    <h3>Problem</h3>
+    <p>Players differ in skill, so a fixed difficulty curve can bore one player and block another. A system that adjusts difficulty also changes the core of the game, so it needs a controlled rollout.</p>
+    <h3>Solution</h3>
+    <p>I developed the dynamic difficulty adjustment system in C++ and rolled it out behind an A/B test. I also worked on the tooling and data around the game:</p>
+    <ul>
+      <li><strong>Balancing.</strong> I wrote and maintained Python tools that import settings and balance from Google Sheets into the game's XML configs. I also prepared balance configs and A/B/C test conditions for releases and patches.</li>
+      <li><strong>Visibility.</strong> I extended analytics events and added win and lose streaks and system-specific logging.</li>
+      <li><strong>Testing.</strong> I built debug and cheat tools for QA and game design, and extended the Python dashboard for the internal autoplay bot.</li>
+    </ul>
+    <h3>Result</h3>
+    <p>The system stayed in the game after the A/B test. The import tools sped up game designers' balancing work.</p>
+    <h3>Links</h3>
+    <ul class="links">
+      <li><a href="https://www.youtube.com/watch?v=Rn1HF_55VrQ"><span class="shot video"><img src="photos/links/manor-matters-video.jpg" width="1280" height="720" loading="lazy" alt=""></span><strong>Manor Matters video</strong> <span class="site">YouTube, official channel</span></a></li>
+      <li><a href="https://play.google.com/store/apps/details?id=com.playrix.manormatters"><span class="shot"><img src="photos/links/manor-matters-google-play.jpg" width="512" height="512" loading="lazy" alt=""></span><strong>Manor Matters for Android</strong> <span class="site">Google Play</span></a></li>
+      <li><a href="https://apps.apple.com/us/app/manor-matters-adventure-games/id1455953893"><span class="shot"><img src="photos/links/manor-matters-app-store.jpg" width="1080" height="1920" loading="lazy" alt=""></span><strong>Manor Matters for iOS</strong> <span class="site">App Store</span></a></li>
+    </ul>
+  </section>
+</main>
+
+<footer>Design based on the <a href="https://github.com/dirkfabisch/mediator">mediator</a> theme by Dirk Fabisch</footer>
+<script src="theme.js"></script>
+</body>
+</html>

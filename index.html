@@ -29,6 +29,7 @@
   <h1>Alexey Skrobotov</h1>
   <p class="lead">Senior Software Engineer, Unreal Engine, C/C++</p>
   <p id="contact">Tbilisi, Georgia <span class="dot">·</span> <a href="https://www.linkedin.com/in/alexey-skrobotov">linkedin.com/in/alexey-skrobotov</a></p>
+  <p class="more"><a class="button" href="portfolio.html">View portfolio</a></p>
   <p class="save">Download CV: <button type="button" data-save="pdf">PDF</button> <span>·</span> <button type="button" data-save="md">Markdown</button></p>
   <p id="save-status" role="status"></p>
 </header>
@@ -143,51 +144,26 @@
   <section id="work">
     <h2 data-icon="🎮">Projects</h2>
     <article class="case">
-      <h3>Dynamic difficulty for a mobile match-3 game</h3>
-      <p class="company">Manor Matters. VOKI Games, 2026</p>
-      <p class="company">C++, Python, Google Sheets, XML configs, A/B testing</p>
-    <h4>Problem</h4>
-    <p>Players differ in skill, so a fixed difficulty curve can bore one player and block another. A system that adjusts difficulty also changes the core of the game, so it needs a controlled rollout.</p>
-    <h4>Solution</h4>
-    <p>I developed the dynamic difficulty adjustment system in C++ and rolled it out behind an A/B test. I also worked on the tooling and data around the game:</p>
-    <ul>
-      <li>Python tools that import settings and balance from Google Sheets into the game's XML configs, plus balance configs and A/B/C test conditions for releases and patches.</li>
-      <li>Extended analytics events, with win and lose streaks and system-specific logging.</li>
-      <li>Debug and cheat tools for QA and game design, and an extended dashboard for the internal autoplay bot.</li>
-    </ul>
-    <h4>Result</h4>
-    <p>The system stayed in the game after the A/B test. The import tools sped up game designers' balancing work.</p>
+      <h3><a href="portfolio.html#console-platforms">Console platform support for a football game</a></h3>
+      <p class="company">UFL. Strikerz Inc., 2022 to 2024</p>
+      <p>Platform SDKs, ported libraries and publishing support. Our team passed PlayStation and Xbox certification and implemented cross-play.</p>
     </article>
     <article class="case">
-      <h3>Multiplayer testing in the editor for an MMO</h3>
+      <h3><a href="portfolio.html#play-in-editor">Multiplayer testing in the editor for an MMO</a></h3>
       <p class="company">Atone (unreleased). GS Studio, 2025 to 2026</p>
-      <p class="company">C++, Unreal Engine networking, Kubernetes</p>
-    <h4>Problem</h4>
-    <p>Entering the game world required a separate layer running on the backend. The connection flow also made developers go through login, character selection and world entry for every test. Nobody could open an arbitrary level in Unreal Editor, press Play and land on a server.</p>
-    <h4>Solution</h4>
-    <p>I built a system that automates the whole path from pressing Play to entering the world:</p>
-    <ol>
-      <li>It logs in and selects a character automatically.</li>
-      <li>It starts the required layer on the backend.</li>
-      <li>It makes the editor wait until that layer is up.</li>
-      <li>It then lets the player into the world.</li>
-    </ol>
-    <p>On the same project I refactored the client–server connection for stability, scalability and maintainability, and integrated the client with player services running in Kubernetes.</p>
-    <h4>Result</h4>
-    <p>Developers could open any level in the editor, choose Dedicated Server mode, press Play and start testing network mechanics on that level.</p>
+      <p>Developers could open any level in Unreal Editor, press Play and test it on a dedicated server.</p>
     </article>
     <article class="case">
-      <h3>Cross-platform achievements plugin for Unreal Engine</h3>
+      <h3><a href="portfolio.html#achievements-plugin">Cross-platform achievements plugin for Unreal Engine</a></h3>
       <p class="company">Blood of Heroes (cancelled). Vizor Games, 2020 to 2022</p>
-      <p class="company">C++, Unreal Engine 4, Steam, PlayStation, Xbox</p>
-    <h4>Problem</h4>
-    <p>I was part of the platforms team, which handled platform-specific work for Steam, PS4 and Xbox. Each platform has its own achievement system, so supporting several of them means solving the same task more than once.</p>
-    <h4>Solution</h4>
-    <p>I built an easy-to-use, cross-platform achievements plugin for Unreal Engine. I was its only developer.</p>
-    <p>On the same team I also worked on a custom OnlineSubsystem for backend services such as login and friends, and cross-compiled and adapted the gRPC library for PS4.</p>
-    <h4>Result</h4>
-    <p>The team got one plugin for achievements across platforms. Blood of Heroes was cancelled in 2022, so the game was never released.</p>
+      <p>One plugin that gave the team achievements across platforms. I was its only developer.</p>
     </article>
+    <article class="case">
+      <h3><a href="portfolio.html#dynamic-difficulty">Dynamic difficulty for a mobile match-3 game</a></h3>
+      <p class="company">Manor Matters. VOKI Games, 2026</p>
+      <p>A C++ system that adjusts difficulty, rolled out behind an A/B test. It stayed in the game after the test.</p>
+    </article>
+    <p class="more"><a class="button" href="portfolio.html">Open the portfolio</a></p>
   </section>
 
   <section id="speaking">

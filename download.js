@@ -7,6 +7,27 @@
   const plain = s => atob([...s].reverse().join(''));
   const EMAIL = plain('t92YuwWah12ZAlWZztWZsFmL29GdvJ2byt2c');
   const PHONE = plain('==AN2YDM3ETO5UTN5kzK');
+  // Links for each game, by its name on the page. The portfolio page shows the same ones with pictures.
+  const LINKS = {
+    'UFL': [
+      ['Launch trailer', 'https://www.youtube.com/watch?v=-k2Vz0KEmnQ'],
+      ['PlayStation Store', 'https://store.playstation.com/en-us/concept/10004289'],
+      ['Xbox Store', 'https://www.xbox.com/en-us/games/store/ufl/9nbbqk8pr7d6'],
+    ],
+    'Atone': [
+      ['Case study', 'https://www.gs-studio.eu/work/atone'],
+      ['Postmortem', 'https://www.gs-studio.eu/blog/atone-five-year-postmortem'],
+    ],
+    'Blood of Heroes': [
+      ['Open beta trailer', 'https://www.youtube.com/watch?v=0pPPmLy7G8c'],
+      ['Developer diary', 'https://www.youtube.com/watch?v=5XIysZpvJSY'],
+    ],
+    'Manor Matters': [
+      ['Video', 'https://www.youtube.com/watch?v=Rn1HF_55VrQ'],
+      ['Google Play', 'https://play.google.com/store/apps/details?id=com.playrix.manormatters'],
+      ['App Store', 'https://apps.apple.com/us/app/manor-matters-adventure-games/id1455953893'],
+    ],
+  };
   const status = document.getElementById('save-status');
   const text = el => el ? el.textContent.replace(/\s+/g, ' ').trim() : '';
   const all = (sel, root = document) => [...root.querySelectorAll(sel)];
@@ -26,6 +47,7 @@
         company: text(job.querySelector('.firm')),
         role: [text(job.querySelector('h3')), text(job.querySelector('.game'))].filter(Boolean).join(' · '),
         when: [`${text(job.querySelector('.time'))} (${text(job.querySelector('.total'))})`, text(job.querySelector('.place'))].filter(Boolean).join(' · '),
+        links: LINKS[text(job.querySelector('.game'))] || [],
         items: all('li', job).map(text),
       })),
       talk: { title: text(talk.querySelector('h3')), where: text(talk.querySelector('.where')), url: talk.querySelector('a').href },
@@ -37,7 +59,7 @@
     const out = [`# ${cv.name}`, cv.title,
       `- LinkedIn: [${shortLink(cv)}](${cv.link})\n- Email: [${cv.email}](mailto:${cv.email})\n- Phone: ${cv.phone}`, '## Summary', ...cv.about,
       '## Skills', cv.skills.map(([k, v]) => `- **${k}:** ${v}`).join('\n'), '## Experience'];
-    for (const j of cv.jobs) out.push(`### ${j.company}`, `${j.role}  \n${j.when}`, j.items.map(i => `- ${i}`).join('\n'));
+    for (const j of cv.jobs) out.push(`### ${j.company}`, [j.role, j.when, j.links.map(([k, v]) => `[${k}](${v})`).join(' · ')].filter(Boolean).join('  \n'), j.items.map(i => `- ${i}`).join('\n'));
     out.push('## Speaking', `**[${cv.talk.title}](${cv.talk.url})**  \n${cv.talk.where}`,
       '## Education', `**${cv.edu.school}**  \n${cv.edu.degree}`);
     return out.join('\n\n') + '\n';
@@ -66,6 +88,7 @@
           stack: [
             { columns: [{ text: j.company, bold: true, fontSize: 11 }, { text: j.when, alignment: 'right', width: 'auto', color: '#73736f' }] },
             { text: j.role, margin: [0, 0, 0, 2] },
+            ...(j.links.length ? [{ text: j.links.flatMap(([k, v], i) => [i ? '  ·  ' : '', { text: k, link: v, decoration: 'underline' }]), margin: [0, 0, 0, 2] }] : []),
             { ul: j.items },
           ],
         })),
