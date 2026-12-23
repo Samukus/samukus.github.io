@@ -45,6 +45,7 @@
       skills: all('#skills dl > div').map(d => [text(d.querySelector('dt')), text(d.querySelector('dd'))]),
       jobs: all('.job').map(job => ({
         company: text(job.querySelector('.firm')),
+        site: job.querySelector('.firm a').href,
         role: [text(job.querySelector('h3')), text(job.querySelector('.game'))].filter(Boolean).join(' · '),
         when: [`${text(job.querySelector('.time'))} (${text(job.querySelector('.total'))})`, text(job.querySelector('.place'))].filter(Boolean).join(' · '),
         links: LINKS[text(job.querySelector('.game'))] || [],
@@ -59,7 +60,7 @@
     const out = [`# ${cv.name}`, cv.title,
       `- LinkedIn: [${shortLink(cv)}](${cv.link})\n- Email: [${cv.email}](mailto:${cv.email})\n- Phone: ${cv.phone}`, '## Summary', ...cv.about,
       '## Skills', cv.skills.map(([k, v]) => `- **${k}:** ${v}`).join('\n'), '## Experience'];
-    for (const j of cv.jobs) out.push(`### ${j.company}`, [j.role, j.when, j.links.map(([k, v]) => `[${k}](${v})`).join(' · ')].filter(Boolean).join('  \n'), j.items.map(i => `- ${i}`).join('\n'));
+    for (const j of cv.jobs) out.push(`### [${j.company}](${j.site})`, [j.role, j.when, j.links.map(([k, v]) => `[${k}](${v})`).join(' · ')].filter(Boolean).join('  \n'), j.items.map(i => `- ${i}`).join('\n'));
     out.push('## Speaking', `**[${cv.talk.title}](${cv.talk.url})**  \n${cv.talk.where}`,
       '## Education', `**${cv.edu.school}**  \n${cv.edu.degree}`);
     return out.join('\n\n') + '\n';
@@ -86,7 +87,7 @@
         ...cv.jobs.map(j => ({
           unbreakable: true, margin: [0, 0, 0, 9],
           stack: [
-            { columns: [{ text: j.company, bold: true, fontSize: 11 }, { text: j.when, alignment: 'right', width: 'auto', color: '#73736f' }] },
+            { columns: [{ text: [{ text: j.company, link: j.site, decoration: 'underline' }], bold: true, fontSize: 11 }, { text: j.when, alignment: 'right', width: 'auto', color: '#73736f' }] },
             { text: j.role, margin: [0, 0, 0, 2] },
             ...(j.links.length ? [{ text: j.links.flatMap(([k, v], i) => [i ? '  ·  ' : '', { text: k, link: v, decoration: 'underline' }]), margin: [0, 0, 0, 2] }] : []),
             { ul: j.items },
